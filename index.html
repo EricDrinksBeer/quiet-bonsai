@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Quiet Bonsai</title>
+<meta name="claude:search" content="Quiet Bonsai is a calm 3D bonsai game for phones. Choose a tree such as pine, maple or cherry blossom, then water, trim, bend and grow it with a finger, and pick pots, moss, ornaments, seasons and garden scenery. It looks photoreal, with large labelled buttons and gentle garden sounds. Other names: bonsai simulator, zen garden game, relaxing tree game.">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#173a2c">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Quiet Bonsai"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="app.webmanifest"><link rel="apple-touch-icon" href="assets/ui/icon-180.png"><link rel="icon" href="assets/ui/icon-180.png">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="stage"><canvas id="view" aria-label="Your bonsai tree"></canvas></div>
+
+<div id="hud" hidden>
+  <nav id="top" aria-label="Main">
+    <button id="bHome"><i data-i="home"></i><span>My trees</span></button>
+    <button id="bUndo" disabled><i data-i="undo"></i><span>Undo</span></button>
+    <button id="bPhoto"><i data-i="camera"></i><span>Photo</span></button>
+    <button id="bMore"><i data-i="more"></i><span>More</span></button>
+  </nav>
+  <div id="sideL" class="side"><button id="bOut" aria-label="Step back"><i data-i="minus"></i></button><button id="bL" aria-label="Turn the tree left"><i data-i="turnL"></i><span>Turn</span></button></div>
+  <div id="sideR" class="side"><button id="bIn" aria-label="Look closer"><i data-i="plus"></i></button><button id="bR" aria-label="Turn the tree right"><i data-i="turnR"></i><span>Turn</span></button></div>
+  <section id="dock">
+    <div id="hint" aria-live="polite"></div>
+    <div id="opts"></div>
+    <div id="sheet" hidden></div>
+    <nav id="tools" aria-label="Tools"></nav>
+  </section>
+</div>
+
+<main id="home" hidden></main>
+<main id="pick" hidden></main>
+<div id="toast" role="status"></div>
+<div id="hand" hidden><i data-i="hand"></i></div>
+<div id="modal" hidden></div>
+<div id="veil"><div class="mark"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="46" fill="none" stroke="#e9efe2" stroke-width="7" stroke-linecap="round" stroke-dasharray="262 40" transform="rotate(-62 60 60)"/><g fill="#8fb573"><ellipse cx="45" cy="47" rx="19" ry="8.5"/><ellipse cx="74" cy="38" rx="17" ry="8"/><ellipse cx="80" cy="60" rx="14" ry="6.5"/></g><path d="M57 84c4-9-5-14-1-23 3-7 12-9 15-19M55 66c-5-3-9-9-10-15M62 68c6 0 12-2 16-6" fill="none" stroke="#b98a5e" stroke-width="5" stroke-linecap="round"/><path d="M40 84h36l-5 11H45z" fill="#d6e2ea"/></svg></div>
+  <h1>Quiet Bonsai</h1><p id="vmsg">Setting out the pots…</p><div class="bar"><b id="vbar"></b></div><div id="vout" hidden><button class="big alt" id="vagain">Try again</button><button class="big alt" id="vback">My trees</button></div></div>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

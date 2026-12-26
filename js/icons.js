@@ -1,0 +1,27 @@
+const S=(d,x='')=>`<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}${x}</svg>`;
+export const I={
+  home:S('<path d="M5 15 16 6l11 9"/><path d="M8 13.5V26h16V13.5"/><path d="M13.500 26v-7h5v7"/>'),
+  undo:S('<path d="M11 7 5 13l6 6"/><path d="M5.500 13H19a7 7 0 0 1 0 14h-6"/>'),
+  camera:S('<path d="M4 11.500A2.500 2.500 0 0 1 6.500 9H10l2-3h8l2 3h3.500a2.500 2.500 0 0 1 2.500 2.500V23a2.500 2.500 0 0 1-2.500 2.500h-19A2.500 2.500 0 0 1 4 23z"/><circle cx="16" cy="16.800" r="4.800"/>'),
+  more:S('<path d="M6 9h20M6 16h20M6 23h20"/>'),
+  turnL:S('<path d="M7 5v7h7"/><path d="M7.500 12A10.500 10.500 0 1 1 6 19"/>'),
+  turnR:S('<path d="M25 5v7h-7"/><path d="M24.500 12A10.500 10.500 0 1 0 26 19"/>'),
+  plus:S('<circle cx="14" cy="14" r="9"/><path d="m21 21 6.500 6.500M14 10v8M10 14h8"/>'),
+  minus:S('<circle cx="14" cy="14" r="9"/><path d="m21 21 6.500 6.500M10 14h8"/>'),
+  back:S('<path d="M19 6 9 16l10 10"/>'),
+  water:S('<path d="M10 14h12v11a2 2 0 0 1-2 2h-8a2 2 0 0 1-2-2z"/><path d="M10 21 4 12"/><path d="M2 13.500 6 10.500"/><path d="M12 14c0-6 11-8 13-1 1 4-1 7-3 8"/><path d="M3 6v.01M6.500 4v.01M2 2.500v.01" stroke-width="3"/>'),
+  trim:S('<circle cx="9.500" cy="24" r="4"/><circle cx="22.500" cy="24" r="4"/><path d="M11.500 20.500 21 4M20.500 20.500 11 4"/>'),
+  bend:S('<path d="M4 27c8 0 8-8 11-13 2.500-4 7-5 12-5"/><path d="m8 21 5 4M10.500 16l5.500 3M15 11.500l3.500 4.500M21 8l1.500 5" stroke="#c4763d"/>'),
+  grow:S('<path d="M16 28V14"/><path d="M16 17C16 11 11 8 5 8c0 6 4 9 11 9z"/><path d="M16 13c0-5 4-8 11-8 0 6-4 9-11 9"/>'),
+  decor:S('<path d="M5 16h22l-3 10H8z"/><path d="M3.500 16h25"/><path d="M16 16V8"/><path d="M16 9c-5 1-7-1-8-4 4-1 7 0 8 4zM16 9c5 1 7-1 8-4-4-1-7 0-8 4z"/>'),
+  pot:S('<path d="M6 12h20l-3 13H9z"/><path d="M4 9h24v3H4zM10 25v2M22 25v2"/>'),
+  leaf:S('<path d="M6 26C6 13 13 6 27 5c0 14-7 21-18 20"/><path d="M5 28C9 20 14 15 20 12"/>'),
+  ground:S('<path d="M3 24c3-7 7-7 9-3 2-8 9-8 11 0 2-3 5-2 6 3z"/><path d="M3 28h26"/>'),
+  stand:S('<path d="M4 11h24v4H4zM8 15l-2 11M24 15l2 11M8 20h16"/>'),
+  trunk:S('<path d="M11 28c3-6 2-10 1-15L9 4M21 28c-3-6-3-9-2-14l3-8"/><path d="M4 28h24M12.500 13 6 9"/>'),
+  ornament:S('<path d="M9 28h14M12 28v-4h8v4M10 17h12v7H10zM6 17c4-1 8-4 10-8 2 4 6 7 10 8z"/><path d="M16 9V5"/>'),
+  place:S('<path d="M3 26 12 11l6 9 3-4 8 10z"/><circle cx="23" cy="8" r="3.500"/>'),
+  season:S('<circle cx="16" cy="16" r="5.500"/><path d="M16 3v4M16 25v4M3 16h4M25 16h4M7 7l2.500 2.500M22.500 22.500 25 25M25 7l-2.500 2.500M9.500 22.500 7 25"/>'),
+  hand:`<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M19 27V9.500a3.500 3.500 0 0 1 7 0V21l9.500 2.200A5 5 0 0 1 39.300 29l-1.900 9.400A6 6 0 0 1 31.500 43H23a6 6 0 0 1-4.700-2.200L9.800 30.300a3.200 3.200 0 0 1 4.700-4.300z" fill="#fff" stroke="#173a2c" stroke-width="2.500" stroke-linejoin="round"/></svg>`,
+};
+export const paint=(root=document)=>root.querySelectorAll('i[data-i]').forEach(e=>{ if(!e.firstChild) e.innerHTML=I[e.dataset.i]||''; });
